@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayback Wireless junk radio</title>
+<meta name="claude:search" content="An illustrated 1960s story radio built from household junk: a suitcase body, a vinyl record speaker with a watching eye, a bicycle cog and a daisy for knobs, and a tape measure dial. Turn the cog to pick a decade from the 1940s to the 1990s, turn the daisy from calm to wild, and a drawn character tells a story aloud. Bold off-register screen-print poster style with mixed cut-out junk lettering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Caprasimo&family=Chango&family=Rye&family=Shrikhand&family=Ultra&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d1633;--red:#f0442e;--sun:#ffb81c;--pink:#ff8fb1;--teal:#19a7a0;--paper:#fff6e3;--sky:#ff8a3c;--sky2:#ffb81c;--land:#19a7a0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--land);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip;transition:background-color .5s}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+svg{display:block;overflow:visible}
+.ln{fill:none;stroke:var(--ink);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;transform:translate(5px,-4px)}
+.in{fill:none;stroke:var(--ink);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+
+.stage{position:relative;overflow:clip;background:var(--sky);transition:background-color .5s}
+#waves{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .89 0 0 0 9 -5.6'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E")}
+.head{position:relative;z-index:4;padding:18px max(4vw,16px) 0;max-width:1320px;margin:auto}
+h1{margin:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:clamp(30px,5.4vw,58px);line-height:1}
+h1 span{display:flex}
+h1 i{font-style:normal;font-weight:400;display:grid;place-items:center;min-width:.86em;height:1.22em;padding:0 .1em;margin-right:-1px}
+.mural{position:relative;z-index:2;height:clamp(250px,40vw,400px);margin-top:-6px;pointer-events:none;clip-path:inset(-200px -100vw 0)}
+#scene{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:1000/430;transform:translateX(-50%)}
+.table{position:relative;background:var(--land);transition:background-color .5s;padding:0 max(4vw,16px) clamp(28px,4vw,52px)}
+.desk{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.set{margin-top:-46px;position:relative;z-index:3}
+#radio{width:100%;max-width:760px;margin:auto;touch-action:pan-y}
+#radio [role=slider],#radio [role=button]{cursor:pointer;outline:none}
+#radio [role=slider]{cursor:grab;touch-action:none}
+#radio .halo{fill:none;stroke:none}
+#radio :focus-visible .halo{stroke:var(--paper);stroke-width:7}
+#radio text{font-family:"Bowlby One","Arial Black",sans-serif;fill:var(--ink);text-anchor:middle}
+#bat{transition:transform .16s}
+.sheet{position:relative;z-index:7;background:var(--paper);padding:22px 24px 24px;clip-path:polygon(0 1.5%,14% 0,38% 1.2%,63% 0,100% 1.4%,99.2% 34%,100% 70%,99% 100%,70% 99%,42% 100%,18% 98.9%,.6% 100%,1% 58%)}
+.sheet h2,.cast h2{margin:0;font:400 clamp(28px,4vw,40px)/1.05 Caprasimo,Georgia,serif}
+.who{margin:6px 0 12px;font-weight:700}
+#story{margin:0;min-height:13em;font-size:18px;line-height:1.6}
+#story span{transition:background-color .2s;border-radius:3px}
+#story .now{background:var(--sun);box-shadow:0 0 0 4px var(--sun)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.btn{min-height:46px;padding:8px 18px;border:3px solid var(--ink);background:#fff;font-weight:700;cursor:pointer;border-radius:22px 26px 20px 28px}
+.btn.hot{background:var(--red);color:#1d1633}
+.btn:active{transform:translateY(2px)}
+.opts{position:relative;z-index:7;display:grid;gap:6px;border-top:3px solid var(--ink);padding-top:12px;font-size:16px}
+select{width:100%;min-height:46px;border:3px solid var(--ink);background:#fff;padding:6px 10px;font-size:16px}
+.opts label:last-of-type{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.opts input{width:22px;height:22px;accent-color:var(--red)}
+.opts p{margin:0;font-size:15px}
+@media(min-width:960px){.desk{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:start}.set{margin-top:-90px}.sheet{margin-top:-112px;grid-column:2;grid-row:1/3}.opts{grid-column:1;grid-row:2;max-width:640px;width:100%;margin:auto}#story{min-height:11em}}
+
+@media(max-width:600px){#scene{left:33%}#tS,#tP,#tM{font-size:29px}}
+.cast{background:var(--ink);color:var(--paper);padding:clamp(30px,5vw,60px) max(4vw,16px)}
+.cast>div{max-width:1240px;margin:auto}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin-top:22px}
+.card{border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink);background:var(--paper);display:flex;flex-direction:column}
+.card:focus-visible{outline-color:var(--sun)}
+.card svg{width:100%;aspect-ratio:1/1;overflow:hidden}
+.card b{display:block;font:400 23px/1.1 Caprasimo,Georgia,serif;padding:12px 12px 2px}
+.card small{display:block;font-size:15px;line-height:1.35;padding:0 12px 14px}
+.card[aria-pressed=true]{box-shadow:0 0 0 6px var(--sun)}
+.log{margin-top:34px;border-top:3px solid var(--paper);padding-top:16px}
+.log h3{margin:0 0 8px;font:400 24px/1.1 Caprasimo,Georgia,serif}
+#log{list-style:none;margin:0;padding:0}
+#log li{padding:10px 0;border-bottom:1px solid #6b6385;font-size:16px}
+#log b{color:var(--sun)}
+
+.talk .mouth{animation:talk .26s steps(2) infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes talk{to{transform:scaleY(2.6)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="stage" id="stage">
+  <svg id="waves" aria-hidden="true"></svg>
+  <header class="head"><h1 id="title" aria-label="Wayback Wireless">Wayback Wireless</h1></header>
+  <div class="mural"><svg id="scene" viewBox="0 0 1000 430" role="img" aria-label="Illustration for the station"></svg></div>
+  <div class="table"><div class="desk">
+    <section class="set" aria-label="Radio controls">
+      <svg id="radio" viewBox="0 0 760 450">
+        <g filter="url(#rough)">
+          <path d="M70 425q330 26 640 0l-20 18q-300 18-600 0z" fill="#1d1633" opacity=".45"/>
+          <g id="junk"></g>
+        </g>
+        <g id="eye" aria-hidden="true">
+          <circle cx="165" cy="190" r="47" fill="#ff8fb1"/>
+          <clipPath id="lid"><ellipse id="lidE" cx="165" cy="190" rx="40" ry="2"/></clipPath>
+          <g clip-path="url(#lid)"><circle cx="165" cy="190" r="42" fill="#fff6e3"/><g id="iris"><circle cx="165" cy="190" r="21" fill="#19a7a0"/><circle cx="165" cy="190" r="21" class="in" stroke-dasharray="3 5" stroke-width="6"/><circle id="pupil" cx="165" cy="190" r="10" fill="#1d1633"/><circle cx="172" cy="183" r="4" fill="#fff6e3"/></g></g>
+          <ellipse id="lidL" cx="165" cy="190" rx="40" ry="2" class="in" stroke-width="5"/>
+          <path class="in" d="M130 160l-9-10M149 150l-4-12M172 147l2-13M194 154l8-11"/>
+        </g>
+        <g id="kS" role="slider" tabindex="0" aria-label="Station" aria-valuemin="1940" aria-valuemax="1990"><circle class="halo" cx="378" cy="176" r="72"/><g id="cog"></g></g>
+        <text id="tS" x="378" y="278" font-size="25"></text>
+        <g id="pw" role="button" tabindex="0" aria-label="Power" aria-pressed="false">
+          <rect class="halo" x="455" y="106" width="92" height="140" rx="10"/><rect x="455" y="100" width="92" height="150" fill="transparent"/>
+          <path d="M468 118l66-4 3 122-71 3z" fill="#fff6e3"/><path class="ln" d="M468 118l66-4 3 122-71 3z"/>
+          <circle cx="501" cy="130" r="5" fill="#1d1633"/><circle cx="501" cy="224" r="5" fill="#1d1633"/><rect x="489" y="148" width="25" height="58" rx="4" fill="#1d1633"/>
+          <g id="bat"><path d="M492 177h19l6 36q-15 10-31 0z" fill="#ffb81c"/><path class="in" d="M492 177h19l6 36q-15 10-31 0z"/></g>
+        </g>
+        <text id="tP" x="501" y="278" font-size="25"></text>
+        <g id="kM" role="slider" tabindex="0" aria-label="Mood, calm to wild" aria-valuemin="0" aria-valuemax="100"><circle class="halo" cx="630" cy="176" r="76"/><g id="daisy"></g></g>
+        <text id="tM" x="630" y="278" font-size="25"></text>
+        <g id="tape"></g>
+        <g id="needle"><path d="M-7 298h14l-4 84h-6z" fill="#f0442e"/><path class="in" d="M-7 298h14l-4 84h-6z"/></g>
+      </svg>
+    </section>
+    <section class="sheet" aria-label="Story">
+      <h2 id="prog"></h2><p class="who" id="who"></p>
+      <p id="story"></p>
+      <div class="acts"><button class="btn hot" id="again">Tell me another</button><button class="btn" id="hush">Hush</button></div>
+    </section>
+    <div class="opts">
+      <label for="voice">Voice</label><select id="voice"><option value="">Best match for each storyteller</option></select>
+      <label for="bed"><input type="checkbox" id="bed" checked> Radio static behind the voice</label>
+      <p id="vtip" hidden>This browser only has basic voices. Microsoft Edge has the most natural free ones.</p>
+    </div>
+  </div></div>
+  <div class="grain"></div>
+</div>
+<section class="cast"><div>
+  <h2>Six storytellers, one suitcase</h2>
+  <div id="cards"></div>
+  <div class="log"><h3>Heard so far</h3><ul id="log"><li>Switch the radio on and each story you hear is listed here. The people and stories are invented.</li></ul></div>
+</div></section>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+
+<script>
+{
+const $=i=>document.getElementById(i),I="#1d1633",R="#f0442e",Y="#ffb81c",K="#ff8fb1",T="#19a7a0",W="#fff6e3",B="#3f6fd1";
+/* every shape is a flat ink plus a line plate printed slightly off register */
+const p=(d,f)=>`<path d="${d}" fill="${f}"/><path class="ln" d="${d}"/>`;
+const c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/><circle class="ln" cx="${x}" cy="${y}" r="${r}"/>`;
+const l=d=>`<path class="in" d="${d}"/>`;
+const f=(d,x)=>`<path d="${d}" fill="${x}"/>`;
+const at=(x,y,s,g,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${g}</g>`;
+const rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join("");
+const flower=(x,y,r,a,b)=>rep(8,i=>`<ellipse cx="${x}" cy="${y-r}" rx="${r*.42}" ry="${r*.72}" fill="${a}" stroke="${I}" stroke-width="3" transform="rotate(${i*45} ${x} ${y})"/>`)+c(x,y,r*.48,b);
+const word=(t,x,y,s,col=I)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${col}" text-anchor="middle" font-family="Bowlby One,Arial Black,sans-serif">${t}</text>`;
+
+/* storytellers: one skeleton, six people */
+const bust=o=>`${o.back||""}${p("M-150 230C-150 110-90 72-28 56L28 56C90 72 150 110 150 230Z",o.shirt)}${o.collar||""}${f("M-25-10H25V66Q0 92-25 66Z",o.skin)}${f("M-25 14Q0 34 25 12V30Q0 48-25 32Z",I+"44")}
+${c(-66,-62,14,o.skin)}${c(66,-62,14,o.skin)}${p("M-64-92C-66-168 66-168 64-92L58-28C48 26-48 26-58-28Z",o.skin)}
+<circle cx="-38" cy="-32" r="13" fill="${R}" opacity=".45"/><circle cx="40" cy="-32" r="13" fill="${R}" opacity=".45"/>
+${o.eyes||[-27,27].map(x=>`<ellipse cx="${x}" cy="-70" rx="18" ry="13" fill="${W}"/><circle cx="${x+4}" cy="-68" r="8" fill="${I}"/><path d="M${x-20}-70Q${x}-92 ${x+20}-70Q${x}-78 ${x-20}-70Z" fill="${o.lid||T}"/>`+l(`M${x-20}-70Q${x}-80 ${x+20}-70M${x-18}-95Q${x}-104 ${x+17}-96`)).join("")}
+${l("M2-70L-9-36Q0-30 8-35")}<ellipse class="mouth" cx="0" cy="-10" rx="17" ry="5" fill="${o.lip||R}" stroke="${I}" stroke-width="3"/>${o.top||""}`;
+const phones=p("M-78-70C-86-180 86-180 78-70L66-72C68-160-68-160-66-72Z",I)+p("M-92-88q24-10 28 6v44q-6 14-28 4z",Y)+p("M92-88q-24-10-28 6v44q6 14 28 4z",Y);
+
+const D=[
+{y:1940,prog:"The Blackout Wire",name:"Eleanor, wireless operator",r:.92,pt:.98,sex:"f",sky:"#6fb7c4",sky2:"#93cdd2",land:"#f2a33a",
+ who:{skin:"#f7c9a4",shirt:"#5d7f5b",lid:B,back:p("M-84-20C-110-190 110-190 84-20Q60 10 0-10Q-60 10-84-20Z","#8a3b22"),collar:p("M-60 70L0 130L60 70L28 54L0 88L-28 54Z","#7d9c74"),top:p("M-66-92C-70-150-30-172 66-128Q30-130 10-112Q-30-96-66-92Z","#8a3b22")+phones},
+ bg:()=>f("M120 430L10-60L190-60Z",W+"99")+f("M420 430L560-80L700-60Z",W+"99")+p("M-900 430V330H-60V300H20V350H90V280H120V250H150V280H190V350H232V210Q232 150 300 140V104H312V140Q380 150 380 210V350H430V170L455 120L480 170V350H560V310H640V350H1900V430Z",I)+c(455,205,17,Y)+l("M455 205V195M455 205l8 4")+rep(11,i=>`<rect x="${20+i*52}" y="${372+(i%3)*14}" width="13" height="17" fill="${Y}"/>`)+[[250,60,.9],[360,22,.65],[140,24,.6]].map(a=>at(...a,p("M-70 0Q-60-14 40-12Q74-8 78 2Q60 14-50 10ZM-10-6L-44-46H-26L26-8ZM-8 6L-40 44H-22L28 6ZM-62-2L-78-26H-64L-46-4Z",R),-8)).join("")+at(70,150,1,p("M-70 0C-70-42 50-46 84 0C50 44-70 40-70 0ZM-58-20L-96-40L-92-6ZM-58 20L-96 40L-92 8Z","#c9d3cf")+l("M-30 32L-14 90M30 34L-6 90"),-6),
+ a:["London, nineteen forty-three. I was twenty-two, and I lived in a cellar with a pair of headphones and a cold cup of tea.","It was the winter the lamps stayed dark. My job was to sit under the street and listen to France."],
+ b:["Every night at ten past two, one man tapped out his weather report from a farmhouse in Normandy. I never knew his name. I knew his rhythm, the way you know footsteps on the stairs.","There was one operator across the water I liked best. He always sent his last letter a little slow, as if he hated to hang up."],
+ c:["Then one night the planes came over, and his signal stopped in the middle of a word. I kept the frequency open for six hours. The tea grew a skin.","In June the messages stopped, all of them, at once. My supervisor put her hand on my shoulder and said, keep listening."],
+ w:["Upstairs the landlady was trading two eggs and a silk stocking for a wedding cake made mostly of cardboard.","A cat had moved into the transmitter for the warmth, and I swear it purred in Morse.","Somebody's piano had been blown clean onto a rooftop, and somebody else had climbed up there to play it.","My sergeant wore his helmet in the bath. He said a man should die prepared or not at all."],
+ z:["Just before dawn it came back. Three slow taps. Still here. I have never heard a better love song.","He turned up in nineteen forty-six, at my door, hat in his hands. He knocked, and I knew the rhythm."]},
+{y:1950,prog:"Malt Shop Midnight",name:"Duke, soda jerk",r:1,pt:.98,sex:"m",sky:"#ff9fbd",sky2:"#ffc1d1",land:"#19a7a0",
+ who:{skin:"#f3bd92",shirt:W,lid:K,back:"",collar:p("M-20 70L0 84L20 70L34 98L0 86L-34 98Z",R),top:p("M-66-84C-70-120-56-134-40-128Q0-112 66-130Q70-100 64-84Q56-108 40-112Q-20-98-48-112Q-60-104-66-84Z","#2b1a16")+p("M-70-124L-52-176H54L70-124Q0-104-70-124Z",W)+f("M-66-134Q0-114 66-134L63-146Q0-126-62-146Z",R)+at(-128,90,1,p("M-34-60H34L20 60H-20Z",K)+p("M-40-60Q-40-92-14-86Q0-116 18-88Q42-90 40-60Z",W)+c(4,-108,11,R)+l("M20-90L40-140")+l("M-16-30L-10 40M4-30V40"))},
+ bg:()=>p("M-900 430V384H1900V430Z","#2f8f8a")+p("M40 390V236Q40 214 64 214H520Q544 214 544 236V390Z",W)+f("M40 262H549V286H40Z",R)+rep(5,i=>p(`M${66+i*94} 300H${142+i*94}V356H${66+i*94}Z`,Y))+p("M20 214L64 184H524L566 214Z",T)+p("M250 184V60H262V184Z",I)+p("M150 20H360L392 62L360 104H150Z",R)+word("EAT",250,86,66,W)+rep(12,i=>`<path d="M430 74L426 30L434 30Z" fill="${Y}" stroke="${I}" stroke-width="2" transform="rotate(${i*30} 430 74)"/>`)+at(330,384,1.05,p("M-190 0L-196-46L-168-60L-120-50Q-86-104-24-104H44Q84-100 104-56Q184-54 196-28V0Z",B)+p("M-104-54Q-76-92-28-92V-54ZM-14-92H40Q70-88 86-54H-14Z",W)+f("M-190-30H196V-20H-190Z",W)+c(-120,2,29,I)+c(120,2,29,I)+c(-120,2,12,W)+c(120,2,12,W)+c(184,-34,9,Y)),
+ a:["Nineteen fifty-seven, Route Sixty-Six, half past eleven at night. I had a paper hat, a clean apron, and forty-one dollars toward a Bel Air.","I worked the counter at a diner so shiny you could comb your hair in the wall. Most nights, I did."],
+ b:["Every Friday a girl named Dottie came in, put one nickel in the jukebox, and never once stayed to hear the end of the song.","There was a salesman on the last stool with a television set in his trunk. He'd been trying to sell it since Tulsa."],
+ c:["So one night I unplugged the machine, right at the last verse. The whole place went quiet. You could hear the pie case hum.","Then the power went out from here to the county line, and there we were, eleven strangers and forty gallons of melting ice cream."],
+ w:["The cook claimed he once made a grilled cheese that looked like President Eisenhower, and that Eisenhower ate it.","A fellow outside was racing his Studebaker against a freight train, in reverse, for a slice of cherry pie.","Somebody's parakeet knew the whole ball game by heart and gave the score away every time.","The milkshake mixer had started picking up a station from Havana."],
+ z:["She looked up and said, well, how does it end? And I told her, I guess you'd better sit down. We've been married a good long while now.","We ate every scoop by candlelight. Nobody paid, nobody left. I never did buy that car."]},
+{y:1960,prog:"Flowers on the Launchpad",name:"Wendy, folk singer",r:.94,pt:1.04,sex:"f",sky:"#ff8a3c",sky2:"#ffb81c",land:"#e8508a",
+ who:{skin:"#d99a6c",shirt:T,back:p("M-70-120C-150-110-128 40-150 150Q-80 190-50 90L50 90Q80 190 150 150C128 40 150-110 70-120C40-170-40-170-70-120Z","#4a2338"),collar:flower(-62,130,22,Y,R)+flower(62,140,22,K,Y)+flower(0,176,20,W,R),
+  eyes:c(-30,-68,28,R)+c(30,-68,28,R)+f("M-44-80Q-34-90-22-86L-40-66ZM16-80Q26-90 38-86L20-66Z",W+"bb"),lip:"#f0442e",
+  top:p("M0-152C-60-152-76-110-70-60Q-52-104 0-122Q52-104 70-60C76-110 60-152 0-152Z","#4a2338")+rep(5,i=>flower(-62+i*31,-128-[0,17,24,17,0][i],12,[W,Y,W,K,W][i],R))},
+ bg:()=>c(120,96,58,W)+c(104,82,11,"#ecdcc0")+c(140,112,15,"#ecdcc0")+p("M-900 430V380Q-300 320 60 372Q420 330 700 384Q1200 330 1900 384V430Z","#8a2f63")+at(360,190,1,f("M-50 210C-120 200-110 140-60 150C-56 110-20 100 0 130C20 96 62 110 56 150C110 140 124 200 60 214Z",W)+p("M-24 90Q0 176 24 90Z",Y)+p("M-36 60L-78 116L-32 100ZM36 60L78 116L32 100Z",R)+p("M0-160C52-100 46 40 34 100H-34C-46 40-52-100 0-160Z",W)+f("M0-160C24-132 35-100 39-66H-39C-35-100-24-132 0-160Z",R)+c(0,-20,20,B)+f("M-39 52H39L36 78H-36Z",I),9)+at(130,380,1.05,p("M-120-4V-86Q-116-112-88-112H84Q112-110 122-60V-4Z",Y)+p("M-120-4V-52H122V-4Z",W)+p("M-104-62V-96H-56V-62ZM-44-62V-96H6V-62ZM18-62V-96H78Q96-92 102-62Z",T)+flower(0,-28,15,R,Y)+c(-70,0,23,I)+c(74,0,23,I)+c(-70,0,9,W)+c(74,0,9,W))+[[510,372,34,K],[575,392,24,W],[440,398,20,Y]].map(a=>l(`M${a[0]} ${a[1]}V440`)+flower(...a,R)).join(""),
+ a:["Summer of nineteen sixty-nine. Four of us in a yellow van, one guitar, and a daisy painted over the rust.","I was singing for gas money, coast to coast. That July, the road ran out at Cape Canaveral."],
+ b:["We parked on the beach with about a million other people, all waiting for a rocket to go to the moon. A man beside us had brought his mother's good chairs.","An engineer in a white shirt sat down by our fire. He had a pocket full of pencils and hadn't slept since Tuesday. He asked if I knew anything quiet."],
+ c:["So I played, and he counted along under his breath. Nine. Eight. Seven. I lost the tune somewhere around four.","Then the ground began to hum, lower than any string I own. The birds all left at once."],
+ w:["Somebody had tie-dyed a goat, and the goat was handling it better than anyone.","A man in a bedsheet told me the moon was only a hole in the dark where the music gets in.","The radio in the van had one working station, and it seemed to be broadcasting from last Thursday.","My guitar had a crack shaped exactly like Ohio, and it only went out of tune in Ohio."],
+ z:["It went up like a second sunrise. He was crying, I was crying, the goodness of it all just shook us. I wrote the song on his shirt sleeve.","Four days later they walked up there. I looked up from a field in Georgia and waved. You never know."]},
+{y:1970,prog:"Mirrorball Nightshift",name:"Rico, disco DJ",r:1.04,pt:.92,sex:"m",sky:"#a45ec4",sky2:"#c07fd6",land:"#ffb81c",
+ who:{skin:"#9a5a3a",shirt:"#ff7a2f",back:c(0,-108,104,I),collar:p("M-92 84L-24 54L0 130L-52 124ZM92 84L24 54L0 130L52 124Z",Y)+c(0,142,13,Y),
+  eyes:p("M-62-88Q-30-98-4-84Q-2-50-30-46Q-60-48-62-88ZM62-88Q30-98 4-84Q2-50 30-46Q60-48 62-88Z",K)+l("M-4-80H4"),top:f("M-62-100Q0-136 62-100Q50-150 0-150Q-50-150-62-100Z",I)+f("M-26-24Q0-34 26-24Q14-14 0-20Q-14-14-26-24Z",I)},
+ bg:()=>[[-40,K],[120,Y],[330,T],[520,R]].map(a=>f(`M250 100L${a[0]} 440H${a[0]+110}Z`,a[1]+"aa")).join("")+l("M250-80V24")+c(250,104,82,"#d9d6ee")+`<g>${l("M172 104H328M182 64H318M182 144H318M212 34H288M212 174H288M250 22V186M250 22Q188 104 250 186M250 22Q312 104 250 186")}</g>`+f("M208 66h22v30h-22zM256 112h26v24h-26z",W)+f("M282 68h18v28h-18zM222 148h24v18h-24z",K)+p("M-900 430V376H1900V430Z","#5c2a7a")+rep(16,i=>`<path d="M${-280+i*110} 430L${-240+i*104} 380h50l${-36+i*3} 50z" fill="${[R,Y,K,T][i%4]}"/>`)+at(480,400,1.25,p("M-66 0V-26L-58-86Q-50-120-10-112L-4-84Q30-52 70-44Q86-34 84 0H20L12-22H-22L-28 0Z",R)+f("M20 0L12-22H84V0Z",Y)+f("M-66 0V-22H-22L-28 0Z",Y)+p("M-34-92l8 14 16 0-12 11 5 15-15-9-14 9 4-16-12-10 16-1z",W))+at(80,300,.95,p("M-54 90V-90H54V90Z",I)+c(0,-44,30,K)+c(0,-44,12,W)+c(0,36,42,K)+c(0,36,17,W)),
+ a:["Nineteen seventy-seven. I spun records in a club under a laundromat, so the whole place smelled like fabric softener and ambition.","They called me the night shift. Ten till dawn, two turntables, one mirror ball missing eleven mirrors."],
+ b:["There was a trucker named Lonnie who came every Saturday straight off the highway. Big fella. Never danced. Just stood at the bar and tapped one boot.","The regulars all came to watch Sunny. When she hit that floor, people forgot to drink."],
+ c:["One night the needle stuck. Same two seconds, over and over. I went to lift it, and Lonnie yelled, don't you touch that!","Then the belt snapped on my left turntable, right before midnight, with three hundred people holding their breath."],
+ w:["Upstairs, a dryer had been running since Wednesday, and nobody would admit what was in it.","A man had waited three hours in a gas line and won the lottery, and he was still mostly talking about the gas line.","The fog machine had been filled with pancake syrup by mistake, and honestly, business was up.","Somebody rode in on a horse. The horse had better rhythm than the room."],
+ z:["And he danced. That big man danced to a broken record for twenty minutes, light as a leaf. I never fixed the scratch.","So I clapped. Just clapped. And three hundred people clapped back, and we kept that beat going until the sun came down the stairs."]},
+{y:1980,prog:"Closing Bell, South Beach",name:"Chip, Miami stockbroker",r:1.1,pt:1,sex:"m",sky:"#ff8f86",sky2:"#ffb3a0",land:"#2fb9c4",
+ who:{skin:"#eeb088",shirt:"#ffb3cf",back:"",collar:p("M-28 56L0 150L28 56L70 78L30 200H-30L-70 78Z",T),
+  eyes:p("M-62-90H-4L-10-54Q-34-44-54-58ZM62-90H4L10-54Q34-44 54-58Z",I)+f("M-50-84H-36L-48-64ZM16-84H30L20-64Z",B)+l("M-4-86H4"),
+  top:p("M-66-84C-76-160 0-178 44-158Q78-146 66-84Q56-120 34-128Q-20-116-52-124Q-62-110-66-84Z",Y)+at(104,-34,1,p("M-17-66H17L20 66H-20Z",I)+l("M10-66V-116")+rep(9,i=>`<rect x="${-11+(i%3)*9}" y="${-6+Math.floor(i/3)*13}" width="6" height="8" fill="${W}"/>`)+f("M-11-50H11V-20H-11Z",T),12)+p("M96 0Q132-14 134 12L140 80Q150 140 128 176L84 150Q104 80 96 0Z","#ffb3cf")+p("M88-34Q124-46 128-18Q130 4 104 6Q88 4 88-34Z","#eeb088")},
+ bg:()=>c(290,250,150,Y)+rep(5,i=>f(`M130 ${262+i*26}H450V${270+i*28}H130Z`,"#ff8f86"))+p("M-900 430V376H1900V430Z","#e6447e")+p("M400 380V170H424V130H448V96H500V130H524V170H548V380Z",W)+f("M452 100H496V380H452Z",K)+rep(5,i=>f(`M408 ${190+i*36}h34v18h-34zM506 ${190+i*36}h34v18h-34z`,T))+[[90,390,1,-4],[210,398,.7,8]].map(a=>at(a[0],a[1],a[2],p("M-12 0Q14-130-8-280L12-282Q36-130 18 0Z","#7a3f2a")+p("M0-280Q-60-330-120-270Q-70-290-40-270Q-90-260-100-200Q-50-250 0-272Q40-250 76-190Q80-250 40-274Q80-286 124-248Q80-330 0-280Z","#1f9a63"),a[3])).join("")+at(310,404,1.1,p("M-170 0V-24L-120-40L-50-74H30L84-38L170-22V0Z",R)+p("M-54-42L-30-66H24L62-42Z",I)+f("M-150-22H150V-16H-150Z",W)+c(-100,0,24,I)+c(104,0,24,I)+c(-100,0,10,W)+c(104,0,10,W))+`<path d="M-20 150L70 90L120 124L200 30L262 66L350-10" fill="none" stroke="${I}" stroke-width="9"/>`,
+ a:["Miami, nineteen eighty-six. I had a pink blazer, a phone the size of a shoe, and other people's money. Good morning!","I sold stocks from the nineteenth floor on Brickell. You could see the ocean from my desk. I never once looked at it."],
+ b:["So I'm at a rooftop pool party, and a guy in white loafers leans over and whispers two words. Orange juice. That's it. That's the tip.","My best client was a retired dentist named Marco. He called every day at noon, bought nothing, and told me about his boat."],
+ c:["I put in everything. By lunch I'm a genius. By two o'clock there's sunshine all over Florida, and I am the only man in Miami praying for frost.","Then my pager goes off, three minutes before the closing bell. I'm stuck on the causeway, one bar of battery, top down, and here comes the rain."],
+ w:["Meanwhile there's a flamingo in the lobby, and security says it has an appointment.","My partner had leased a cheetah for a client dinner, and the cheetah ordered the fish.","The fax machine kept sending us somebody's divorce, one page a day, and we were all hooked.","I owned nine watches, and every one of them told me I was late."],
+ z:["I lost it all by four. Walked down to the beach in my good shoes and saw that ocean for the first time. Best trade I ever made.","Marco picked me up in the boat. He said, kid, what are you selling? And I said, nothing, sir. Not today. Not a thing."]},
+{y:1990,prog:"Rain on the Garage Roof",name:"Britta, bassist",r:.97,pt:.96,sex:"f",sky:"#8fb39a",sky2:"#aac7ae",land:"#f0642e",
+ who:{skin:"#f6cfb4",shirt:R,lid:"#8a6fc0",lip:"#8c1f3c",back:p("M-66-110Q-110 0-92 110Q-60 130-40 80H40Q60 130 92 110Q110 0 66-110Z",Y),collar:`<g>${l("M-110 110V230M-60 82V230M60 82V230M110 110V230M-140 150H140M-148 196H148")}</g>`+p("M-28 56Q0 104 28 56L40 74Q0 134-40 74Z",I),
+  top:p("M-66-60Q-60-112-30-122H30Q60-112 66-60L74-100H-74Z",Y)+p("M-72-104C-72-186 72-186 72-104Q0-84-72-104Z","#4b57a8")+f("M-72-104Q0-84 72-104V-124Q0-104-72-124Z",T)},
+ bg:()=>p("M-900 430V360Q-200 300 200 350Q600 300 1900 360V430Z","#37614d")+[[40,372,1.1],[560,380,1],[620,392,.7],[-40,385,.8]].map(a=>at(...a,p("M0-190L44-110H22L64-46H12V0H-12V-46H-64L-22-110H-44Z","#1f4a3c"))).join("")+at(190,300,1.1,p("M-92-96H92L84 48H-84Z","#d8cfb4")+p("M-70-76H70L64 22H-64Z",I)+`<text x="0" y="-34" font-size="25" text-anchor="middle" fill="#8dff9f" font-family="monospace">dialing</text><path d="M-40-10H${10}" stroke="#8dff9f" stroke-width="10"/>`+p("M-40 48H40L54 76H-54Z","#d8cfb4")+p("M-110 78H110L124 104H-124Z",W))+at(400,130,1.1,p("M-110-68H110V68H-110Z",Y)+p("M-94-54H94V26H-94Z",W)+word("MIX FOR M",0,-26,26)+p("M-60-14H60V18H-60Z",I)+c(-38,2,12,W)+c(38,2,12,W)+p("M-62 68L-50 40H50L62 68Z",R)+l("M-30 68C-60 140 40 110 0 170C-30 220 80 200 60 250"),-9)+at(470,390,1,p("M-62 0V-120H62V0Z",I)+c(0,-52,42,"#7d7899")+c(0,-52,15,I)+f("M-50-112H50V-102H-50Z",Y))+rep(26,i=>`<path d="M${(i*163)%1040-20} ${(i*71)%330-40}l-10 34" stroke="${W}" stroke-width="5" stroke-linecap="round"/>`),
+ a:["Um, okay. Nineteen ninety-three. Our band had four songs, three amps, and a garage with a hole in the roof.","It had been raining for, like, a month. I was nineteen and I played bass in a band called Lost Remote."],
+ b:["I was making a mixtape for this person at the record store. Ninety minutes. It took me eleven days, because you can't just put songs next to each other.","I'd met someone on a message board. We'd only ever typed. Every time it got good, my mom picked up the phone and the modem died."],
+ c:["Then the night of our one real show, the amp shorted out and the cops pulled up. Everybody just kind of looked at me.","And then I hit record by accident. Right over the best song. My own voice, going, oh no, oh no, oh no."],
+ w:["Our drummer had stopped speaking in March, as an artistic choice, and we only noticed in May.","There was a raccoon living in the kick drum. We gave it a writing credit.","The mall had a store that sold only magnets, and I was somehow in debt to it.","My pager kept getting messages for a surgeon. I started answering. I think I did okay."],
+ z:["So I played it anyway, unplugged, in the rain, basically silent. Somebody in the back sang along. That was them. Whatever. It was perfect.","I gave it to them like that. They said the oh no part was their favorite track. So, yeah. That's the story."]}];
+
+const N=6,A0=-140,A1=140,pick=a=>a[Math.floor(Math.random()*a.length)];
+const tone=v=>v<.2?"calm":v<.45?"easy":v<.7?"lively":v<.9?"loose":"wild";
+function tell(d,m){const w=d.w.slice().sort(()=>Math.random()-.5),k=Math.round(m*3.4);return[pick(d.a),w[2]&&k>2?w[2]:"",pick(d.b),k>0?w[0]:"",pick(d.c),k>1?w[1]:"",pick(d.z)].filter(Boolean).join(" ")}
+let kept={};try{kept=JSON.parse(localStorage.getItem("wayback60")||"{}")}catch(e){}
+const h=window.claude?.hot?.data||{};
+const st={s:h.s??kept.s??2,m:h.m??kept.m??.4,v:h.v??kept.v??"",log:h.log||[]};
+window.claude?.hot?.snapshot?.(()=>({s:st.s,m:st.m,v:st.v,log:st.log}));
+const keep=()=>{try{localStorage.setItem("wayback60",JSON.stringify({s:st.s,m:st.m,v:st.v}))}catch(e){}};
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let power=false,talk=false,text="",drawn=-1,ac=null,run=0,wait;
+
+/* junk lettering: every letter cut from something different */
+{const F=["Chango","Rye","Bowlby One","Shrikhand","Ultra","Caprasimo"],C=[[R,W],[W,I],[I,Y],[Y,I],[T,W],[K,I],[W,R],[B,W]],S=["polygon(4% 6%,96% 0,100% 92%,0 100%)","polygon(0 0,92% 5%,100% 100%,7% 94%)","polygon(8% 0,100% 8%,93% 100%,0 91%)","ellipse(52% 50%)"];
+let n=0;$("title").innerHTML="Wayback Wireless".split(" ").map(w=>`<span aria-hidden="true">${[...w].map(ch=>{const i=n++,q=C[(i*3+1)%8];return`<i style="background:${q[0]};color:${q[1]==W&&q[0]!=I&&q[0]!=B?I:q[1]};font-family:${F[(i*5)%6]},Georgia,serif;clip-path:${S[(i*7)%4]};transform:rotate(${((i*37)%13-6)*.9}deg) translateY(${(i*29)%9-4}px)">${i%4==2?ch.toUpperCase():ch}</i>`}).join("")}</span>`).join("")}
+
+/* the junk itself */
+$("junk").innerHTML=
+ `<g transform="translate(-530 0)">`+l("M640 66Q650-30 690-60M640 66Q600 0 560-10L700-10Q660 0 640 66")+p("M688-58l-6-52h8l3 34h5l-1-36h8l1 36h5l1-34h8l-3 52q-14 16-29 0z","#c9d3cf")
+ +at(590,-14,1,p("M-34 0Q-30-36 4-34Q20-52 34-36L48-28L34-22Q28 6-4 6L-52 16Z",B)+c(22,-32,3,I)+f("M-20-8Q0-24 10-6Q-4 4-20-8Z",Y))+"</g>"
+ +p("M250 66Q256 6 300 8H440Q486 6 492 66H468Q462 32 436 32H306Q280 32 274 66Z","#8a4a2a")
+ +p("M96 402h64l-8 14v16h12v12H92v-12h12v-16zM600 402h64l-8 14v16h12v12h-72v-12h12v-16z",Y)
+ +p("M26 84Q28 60 56 58L706 62Q732 62 734 90L738 380Q738 406 708 408L52 410Q24 408 22 380Z",R)
+ +`<path d="M44 92Q44 78 60 78L700 80Q716 80 716 96L718 376Q718 390 702 390L58 392Q42 392 42 376Z" fill="none" stroke="${W}" stroke-width="4" stroke-dasharray="13 9"/>`
+ +[[26,60,0],[736,62,90],[736,406,180],[24,408,270]].map(a=>at(a[0],a[1],1,p("M0 26Q0 0 26 0H66Q56 56 0 66Z",Y)+c(22,22,5,I),a[2])).join("")
+ +p("M280 70l66-8 8 40-70 6z",W)+l("M292 78l44-5M293 87l48-5M295 96l34-4")+at(702,292,.62,flower(0,0,19,W,Y),12)
+ +at(284,266,1,p("M-34-20H30L38 18L-30 24Z",T)+word("FM",2,12,28,W),-8)
+ +c(165,190,112,I)+[98,86,74,63].map(r=>`<circle cx="165" cy="190" r="${r}" fill="none" stroke="#6b6385" stroke-width="2.5"/>`).join("")+f("M165 190L92 104Q118 82 146 80Z",W+"33")+f("M165 190L238 276Q212 298 184 300Z",W+"33");
+$("cog").innerHTML=rep(14,i=>`<path d="M368 112l4-14h12l4 14z" fill="${T}" stroke="${I}" stroke-width="3" transform="rotate(${i*360/14} 378 176)"/>`)+c(378,176,62,T)+rep(5,i=>`<circle cx="378" cy="138" r="10" fill="${R}" stroke="${I}" stroke-width="3" transform="rotate(${36+i*72} 378 176)"/>`)+c(378,176,20,W)+f("M371 162L375 118H381L385 162Z",W)+l("M371 162L375 118H381L385 162Z");
+$("daisy").innerHTML=rep(11,i=>`<ellipse cx="630" cy="128" rx="17" ry="28" fill="${i?W:Y}" stroke="${I}" stroke-width="3.4" transform="rotate(${i*360/11} 630 176)"/>`)+c(630,176,34,Y)+rep(9,i=>`<circle cx="${618+(i%3)*12}" cy="${164+Math.floor(i/3)*12}" r="2.6" fill="${I}"/>`);
+const X=i=>92+i*115;
+$("tape").innerHTML=p("M36 306L722 302L724 368L38 372Z",Y)+rep(47,i=>`<path d="M${50+i*14.4} 305v${i%4==3?18:10}" stroke="${I}" stroke-width="3"/>`)+D.map((d,i)=>`<g data-i="${i}" role="button" tabindex="0" aria-label="${d.y}s"><rect x="${X(i)-56}" y="294" width="112" height="92" fill="transparent"/><rect class="halo" x="${X(i)-46}" y="310" width="92" height="56" rx="8"/><text x="${X(i)+3}" y="360" font-size="32">${d.y%100}s</text></g>`).join("");
+$("cards").innerHTML=D.map((d,i)=>`<button class="card" data-i="${i}"><svg viewBox="-150 -240 300 300" aria-hidden="true"><rect x="-150" y="-240" width="300" height="300" fill="${d.sky}"/>${c(0,-80,118,d.sky2)}${at(0,-6,.86,bust(d.who))}</svg><b>${d.y}s</b><small>${d.name}<br>${d.prog}</small></button>`).join("");
+
+/* sound rings: the mood knob bends them */
+const NS="http://www.w3.org/2000/svg",rings=Array.from({length:12},(_,i)=>{const e=document.createElementNS(NS,"path");$("waves").append(e);return e});
+let ox=300,oy=600,span=1500,ph=0,md=st.m,dirty=true;
+function place(){const a=$("stage").getBoundingClientRect(),r=$("radio").getBoundingClientRect(),k=r.width/760;ox=r.left-a.left+165*k;oy=r.top-a.top+190*k;span=Math.hypot(Math.max(ox,a.width-ox),oy)+60;dirty=true}
+function ringsDraw(){rings.forEach((e,i)=>{const r=span*(1-i/12.6),amp=r*(.006+md*.12);let d="";for(let j=0;j<=80;j++){const t=j/80*Math.PI*2,q=r+amp*(Math.sin(t*7+i*.55+ph)+.55*Math.sin(t*4-i*.8-ph*.7));d+=(j?"L":"M")+(ox+q*Math.cos(t)).toFixed(1)+" "+(oy+q*Math.sin(t)).toFixed(1)}e.setAttribute("d",d+"Z")})}
+let lid=2,lx=0,ly=0,gx=0,gy=0,beat=0,last=0;
+addEventListener("pointermove",e=>{const r=$("radio").getBoundingClientRect(),k=r.width/760,x=e.clientX-r.left-165*k,y=e.clientY-r.top-190*k,q=Math.hypot(x,y)||1;gx=x/q*Math.min(15,q/14);gy=y/q*Math.min(12,q/14)});
+function frame(t){requestAnimationFrame(frame);if(t-last<32)return;last=t;
+ const want=power?(t%5200<130&&!still?3:29):2;if(Math.abs(lid-want)>.2){lid+=(want-lid)*.4;$("lidE").setAttribute("ry",lid);$("lidL").setAttribute("ry",lid)}
+ lx+=(gx-lx)*.2;ly+=(gy-ly)*.2;$("iris").setAttribute("transform",`translate(${lx.toFixed(1)} ${ly.toFixed(1)})`);beat*=.86;$("pupil").setAttribute("r",(10+beat*6).toFixed(1));
+ if(Math.abs(md-st.m)>.003){md+=(st.m-md)*.2;dirty=true}if(talk&&!still){ph+=.03+md*.07;dirty=true}
+ if(dirty){dirty=false;ringsDraw()}}
+new ResizeObserver(place).observe($("stage"));
+
+function draw(){const d=D[st.s],root=document.documentElement.style;
+ if(drawn!==st.s){drawn=st.s;["sky","sky2","land"].forEach(k=>root.setProperty("--"+k,d[k]));rings.forEach((e,i)=>e.setAttribute("fill",i%2?d.sky:d.sky2));
+  $("scene").innerHTML=`<g filter="url(#rough)">${d.bg()}</g>${at(775,232,1.12,bust(d.who))}`;$("scene").setAttribute("aria-label",`${d.name}, ${d.y}s`);
+  $("prog").textContent=d.prog;$("who").textContent=`${d.name}, ${d.y}s`;
+  document.querySelectorAll(".card").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===st.s))}
+ $("scene").classList.toggle("talk",talk);
+ const a=v=>A0+v*(A1-A0);$("cog").setAttribute("transform",`rotate(${a(st.s/5)} 378 176)`);$("daisy").setAttribute("transform",`rotate(${a(st.m)} 630 176)`);
+ $("needle").setAttribute("transform",`translate(${X(st.s)-36} 0)`);
+ $("bat").setAttribute("transform",power?"rotate(180 501.500 177)":"");$("pw").setAttribute("aria-pressed",power);
+ $("tS").textContent=d.y+"s";$("tP").textContent=power?"on":"off";$("tM").textContent=tone(st.m);
+ $("kS").setAttribute("aria-valuenow",d.y);$("kM").setAttribute("aria-valuenow",Math.round(st.m*100));$("kM").setAttribute("aria-valuetext",tone(st.m))}
+const split=t=>t.match(/[^.!?]+[.!?]+\s*/g)||[t];
+function print(t){text=t;$("story").replaceChildren(...split(t).map(s=>{const e=document.createElement("span");e.textContent=s;return e}))}
+const mark=k=>[...$("story").children].forEach((e,i)=>e.classList.toggle("now",i===k));
+function logs(){if(!st.log.length)return;$("log").replaceChildren(...st.log.map(x=>{const e=document.createElement("li"),b=document.createElement("b");b.textContent=`${x.y}s, ${x.m}. `;e.append(b,x.t);return e}))}
+
+/* voices */
+const syn=window.speechSynthesis;let voices=[];
+const FEM=/samantha|victoria|karen|moira|tessa|fiona|zira|aria\b|jenny|michelle|\bava\b|allison|susan|serena|libby|sonia|emma|female|joanna|catherine|hazel|natasha|clara|sara|nancy|\bana\b|emily|ashley|amber|cora|elizabeth|jane|monica/i,
+MAL=/daniel|\balex\b|david|\bmark\b|\bguy\b|ryan|christopher|eric|\btom\b|aaron|arthur|oliver|\bmale|matthew|brian|george|james|andrew|davis|roger|steffan|tony|jason|william|evan|nathan|liam|thomas|brandon/i,
+BAD=/compact|eloquence|bells|zarvox|whisper|bad news|good news|bubbles|cellos|jester|organ|superstar|trinoids|boing|wobble|albert|bahh|\bfred\b|junior|ralph|kathy|grandma|grandpa|rocko|shelley|sandy|\bflo\b|reed|espeak/i;
+function score(v,g){const s=FEM.test(v.name)?"f":MAL.test(v.name)?"m":"";return(/natural|neural|premium|enhanced/i.test(v.name)?70:/online/i.test(v.name)?55:0)+(/google/i.test(v.name)?30:0)+(/US/i.test(v.lang)?8:0)+(g&&s===g?30:g&&s?-20:0)-(BAD.test(v.name)?200:0)}
+function loadV(){voices=syn.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>score(b)-score(a));const e=$("voice");while(e.options.length>1)e.remove(1);voices.forEach(v=>e.add(new Option(v.name,v.name)));e.value=voices.some(v=>v.name===st.v)?st.v:"";$("vtip").hidden=!voices.length||voices.some(v=>score(v)>=55)}
+if(syn){loadV();syn.addEventListener?.("voiceschanged",loadV)}
+const voiceFor=g=>voices.find(v=>v.name===st.v)||voices.slice().sort((a,b)=>score(b,g)-score(a,g))[0];
+
+let bed=null;
+function bedOff(){if(!bed)return;const b=bed;bed=null;b.g.gain.setTargetAtTime(0,ac.currentTime,.12);setTimeout(()=>b.s.stop(),600)}
+function bedOn(){bedOff();if(!power||!$("bed").checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const n=ac.sampleRate*3,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0),pop=[8,6,4,2.5,1,.5][st.s]/1e4;for(let i=0;i<n;i++)a[i]=Math.random()<pop?(Math.random()-.5)*6:Math.random()-.5;
+ const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;s.loop=true;q.type="bandpass";q.frequency.value=1300+st.s*350;q.Q.value=.6;g.gain.value=.22;g.gain.setTargetAtTime(.035,ac.currentTime+.35,.2);s.connect(q).connect(g).connect(ac.destination);s.start();bed={s,g}}catch(e){}}
+
+function stop(){run++;clearTimeout(wait);syn&&syn.cancel();bedOff();talk=false;mark(-1)}
+function speak(){const id=++run,d=D[st.s],parts=split(text),v=syn&&voiceFor(d.sex),ex=.35+st.m;let k=0;
+ const next=()=>{if(id!==run)return;if(k>=parts.length){talk=false;mark(-1);bedOff();draw();return}
+  const i=k++,s=parts[i].trim(),end=k===parts.length;
+  if(!v){mark(i);talk=true;draw();wait=setTimeout(next,s.length*55+300);return}
+  const u=new SpeechSynthesisUtterance(s),j=Math.random()*2-1;u.voice=v;u.lang=v.lang;u.rate=d.r*(1+j*.05*ex)*(i?1:.95)*(end?.9:1);u.pitch=d.pt*(1+j*.07*ex)+(/[!?]$/.test(s)?.05:0);
+  u.onstart=()=>{if(id!==run)return;mark(i);talk=true;draw()};u.onboundary=()=>{beat=1};
+  u.onend=()=>{if(id===run)wait=setTimeout(next,220+Math.random()*260*ex)};u.onerror=e=>{if(id===run&&!/interrupted|canceled/.test(e.error)){mark(i);wait=setTimeout(next,s.length*55)}};syn.speak(u)};
+ st.log.unshift({y:d.y,m:tone(st.m),t:text});st.log=st.log.slice(0,6);logs();next()}
+function play(fresh){stop();if(fresh)print(tell(D[st.s],st.m));draw();if(!power)return;bedOn();const id=run;wait=setTimeout(()=>{if(id===run)speak()},600)}
+function toggle(){power=!power;power?play(false):(stop(),draw())}
+function tune(i){if(i===st.s&&power)return;st.s=i;keep();play(true)}
+
+const key=(e,fn)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fn()}},step=e=>({ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1})[e.key]||0;
+$("pw").addEventListener("click",toggle);$("pw").addEventListener("keydown",e=>key(e,toggle));
+document.querySelectorAll("#tape [data-i]").forEach(g=>{const go=()=>{power=true;tune(+g.dataset.i)};g.addEventListener("click",go);g.addEventListener("keydown",e=>key(e,go))});
+document.querySelectorAll(".card").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.i;if(!power||i!==st.s){power=true;st.s=i;keep();play(true)}$("stage").scrollIntoView({behavior:still?"auto":"smooth"})}));
+function knob(el,cx,cy,move,done){let on=false;const v=e=>{const r=$("radio").getBoundingClientRect(),k=r.width/760;return(Math.max(A0,Math.min(A1,Math.atan2(e.clientX-r.left-cx*k,r.top+cy*k-e.clientY)*180/Math.PI))-A0)/(A1-A0)};
+ el.addEventListener("pointerdown",e=>{on=true;el.setPointerCapture(e.pointerId);move(v(e))});el.addEventListener("pointermove",e=>on&&move(v(e)));["pointerup","pointercancel"].forEach(n=>el.addEventListener(n,()=>{if(on){on=false;done()}}))}
+let from=st.s;$("kS").addEventListener("pointerdown",()=>from=st.s,true);
+knob($("kS"),378,176,v=>{const n=Math.round(v*5);if(n!==st.s){st.s=n;stop();print(tell(D[n],st.m));draw()}},()=>{keep();if(st.s!==from)play(false)});
+knob($("kM"),630,176,v=>{st.m=Math.round(v*100)/100;draw()},()=>{keep();play(true)});
+$("kS").addEventListener("keydown",e=>{const d=step(e);if(d){e.preventDefault();const n=Math.max(0,Math.min(5,st.s+d));if(n!==st.s)tune(n)}});
+$("kM").addEventListener("keydown",e=>{const d=step(e);if(d){e.preventDefault();st.m=Math.max(0,Math.min(1,Math.round((st.m+d*.05)*100)/100));keep();play(true)}});
+$("again").addEventListener("click",()=>{power=true;play(true)});$("hush").addEventListener("click",()=>{stop();draw()});
+$("voice").addEventListener("change",e=>{st.v=e.target.value;keep();if(talk)play(false)});$("bed").addEventListener("change",()=>talk?bedOn():bedOff());
+print(tell(D[st.s],st.m));draw();logs();place();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
